@@ -1,0 +1,363 @@
+---
+import Header from "../components/Header.astro";
+import About from "../components/About.astro";
+import Footer from "../components/Footer.astro";
+import Services from "../components/Services/Services.astro";
+import Projects from "../components/Projects/Projects.astro";
+import Contact from "../components/Contact.astro";
+export interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+    <meta name="generator" content={Astro.generator} />
+    <script
+      defer
+      src="https://unpkg.com/scrollreveal@4.0.0/dist/scrollreveal.min.js"
+    ></script>
+
+    <title>{title}</title>
+  </head>
+  <body>
+    <Header />
+    <ul class="notifications"></ul>
+    <slot />
+    <About />
+    <Services />
+    <Projects />
+    <Contact />
+    <Footer />
+  </body>
+</html>
+
+<style is:global>
+  @import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    border: none;
+    outline: none;
+    scroll-behavior: smooth;
+    font-family: "Poppins", sans-serif;
+  }
+
+  :root {
+    --bg-color: #1d242d;
+    --second-bg-color: #323946;
+    --text-color: #fff;
+    --main-color: #0ef;
+    --dark: #34495e;
+    --light: #ffffff;
+    --success: #0abf30;
+    --error: #e24d4c;
+    --warning: #e9bd0c;
+    --info: #3498db;
+  }
+  html {
+    font-size: 62.5%;
+    overflow-x: hidden;
+    font-family: system-ui, sans-serif;
+    /* background-color: #f6f6f6; */
+    background-color: var(--bg-color);
+  }
+
+  body {
+    width: 100%;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+  }
+
+  /* ----- BREAKPOINTS ----- */
+
+  @media (min-width: 1201px) {
+    /* .footer {
+      padding: 12rem 5.5%;
+    } */
+  }
+
+  @media (max-width: 1200px) {
+    html {
+      font-size: 55%;
+    }
+    /* .footer {
+      padding: 12rem 5.5%;
+    } */
+  }
+
+  @media (max-width: 991px) {
+    .header {
+      padding: 2rem 3%;
+    }
+
+    /* .home-img img {
+      width: 45vw;
+    } */
+
+    section {
+      padding: 10rem 3% 2rem;
+    }
+
+    .services {
+      padding-bottom: 7rem;
+    }
+
+    .projects {
+      padding-bottom: 7rem;
+    }
+
+    .contact {
+      min-height: auto;
+    }
+
+    /* .footer {
+      padding: 12rem 5.5%;
+    } */
+  }
+
+  @media (max-width: 768px) {
+    #menu-icon {
+      display: block;
+    }
+
+    .navbar {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      padding: 1rem 3%;
+      background-color: var(--bg-color);
+      border-top: 0.1rem solid rgba(0, 0, 0, 0.2);
+      box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.2);
+      display: none;
+    }
+
+    .navbar.active {
+      display: block;
+    }
+
+    .navbar a {
+      display: block;
+      font-size: 2rem;
+      margin: 3rem 0;
+    }
+
+    .home {
+      flex-direction: column;
+    }
+
+    .home-content h3 {
+      font-size: 2.6rem;
+    }
+
+    .home-content h1 {
+      font-size: 5rem;
+    }
+
+    .home-img img {
+      width: 40vw;
+      margin-top: 5rem;
+    }
+
+    .about {
+      flex-direction: column;
+    }
+
+    .services h2 {
+      margin-bottom: 3rem;
+    }
+
+    .projects h2 {
+      margin-bottom: 3rem;
+    }
+
+    .projects-container {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .contact {
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+
+    /* .footer {
+      padding: 12rem 5.5%;
+    } */
+  }
+
+  @media (max-width: 617px) {
+    .projects-container {
+      grid-template-columns: 1fr;
+    }
+
+    /* .footer {
+      padding: 12rem 5.5%;
+    } */
+  }
+
+  @media (max-width: 450px) {
+    html {
+      font-size: 50%;
+    }
+
+    .contact form .input-box input {
+      width: 100%;
+    }
+  }
+
+  @media (max-width: 385px) {
+    .home-img img {
+      width: 90vw;
+    }
+
+    .about-img img {
+      width: 90vw;
+    }
+
+    .footer {
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .footer p {
+      text-align: center;
+      margin: 3rem 0;
+    }
+  }
+
+  .hidden {
+    opacity: 0;
+    filter: blur(5px);
+    transform: translateX(-100%);
+    transition: all 1s;
+  }
+
+  .show {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion) {
+    .hidden {
+      transition: none;
+    }
+  }
+
+  .stagger:nth-child(2) {
+    transition-delay: 200ms;
+  }
+  .stagger:nth-child(3) {
+    transition-delay: 300ms;
+  }
+  .stagger:nth-child(4) {
+    transition-delay: 400ms;
+  }
+  .stagger:nth-child(5) {
+    transition-delay: 500ms;
+  }
+  .stagger:nth-child(6) {
+    transition-delay: 600ms;
+  }
+
+  .main-text {
+    position: relative;
+    color: var(--main-color);
+    letter-spacing: 2px;
+    font-size: 3.2rem;
+    background-color: red;
+  }
+  .main-text::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg-color);
+    border-left: 3px solid var(--text-color);
+    animation: typing var(--anim_duration) steps(15) infinite;
+  }
+
+  @keyframes typing {
+    40%,
+    60% {
+      left: calc(100% + 5px);
+    }
+    90%,
+    100% {
+      left: 0%;
+    }
+  }
+</style>
+
+<script defer>
+  // SCROLL SECTIONS ACTIVE LINK
+  let sections = document.querySelectorAll("section");
+  let navLinks = document.querySelectorAll("header nav a");
+
+  window.onscroll = () => {
+    sections.forEach((sec) => {
+      let top = window.scrollY;
+      let offset = sec.offsetTop - 150;
+      let height = sec.offsetHeight;
+      let id = sec.getAttribute("id");
+
+      if (top >= offset && top < offset + height) {
+        navLinks.forEach((link) => {
+          link.classList.remove("active");
+          let elm = document?.querySelector("header nav a[href*=" + id + "]");
+          elm?.classList.add("active");
+        });
+      }
+    });
+  };
+
+  // STICKY NAVBAR
+  let header = document.querySelector("header");
+  header?.classList?.toggle("sticky", window.scrollY > 100);
+
+  // TOGGLE ICON NAVBAR
+  let menuIcon = document.querySelector("#menu-icon");
+  let navbar = document.querySelector(".navbar");
+
+  if (menuIcon !== null) {
+    menuIcon.addEventListener("click", () => {
+      menuIcon?.classList.toggle(`bx-x`);
+      navbar?.classList.toggle(`active`);
+    });
+  }
+
+  // REMOVE TOGGLE ICON AND NAVBAR WHEN NAV LINKS CLICKED
+  navLinks?.forEach((link) => {
+    link?.addEventListener("click", () => {
+      menuIcon?.classList.remove(`bx-x`);
+      navbar?.classList.remove(`active`);
+    });
+  });
+
+  // REVEAL ON SCROLL
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("show");
+      }
+    });
+  });
+  const hiddenElements = document.querySelectorAll(".hidden");
+  hiddenElements.forEach((el) => observer.observe(el));
+</script>

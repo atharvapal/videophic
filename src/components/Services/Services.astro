@@ -1,0 +1,46 @@
+---
+import { servicesData } from "../../data/services"
+import ServiceCard from "./ServiceCard.astro";
+---
+
+<section class="services" id="services">
+    <h2 class="heading">
+        Our <span>Services</span>
+    </h2>
+
+    <div class="services-container">
+        {servicesData?.map((service) => {
+            return <ServiceCard service={service} />
+        })}
+    </div>
+</section>
+
+
+<style>
+    .services {
+        min-height: 50vh;
+        padding: 15rem 0;
+    }
+    .services h2 {
+        margin-bottom: 5rem;   
+    }
+
+    .heading {
+        text-align: center;
+        font-size: 4.5rem;
+    }
+
+    .heading span {
+        color: var(--main-color);
+    }
+
+
+    .services-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 2rem;
+        padding: 0 3rem;
+    }
+</style>

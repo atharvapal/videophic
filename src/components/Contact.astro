@@ -1,0 +1,230 @@
+<section class="contact hidden" id="contact">
+  <h2 class="heading">Contact <span>Me!</span></h2>
+
+  <form
+    id="contact-form"
+    action="https://formcarry.com/s/fyejwQIEG1"
+    method="POST"
+    accept-charset="UTF-8"
+  >
+    <div class="input-box">
+      <input
+        type="text"
+        placeholder="Full Name"
+        name="fullName"
+        id="fullName"
+        required={true}
+      />
+      <input
+        type="email"
+        placeholder="Email Address"
+        name="email"
+        id="email"
+        required={true}
+      />
+    </div>
+
+    <div class="input-box">
+      <input
+        type="number"
+        placeholder="Mobile Number"
+        name="mobileNumber"
+        id="mobileNumber"
+        required={true}
+      />
+      <input
+        type="text"
+        placeholder="Email Subject"
+        name="emailSubject"
+        id="emailSubject"
+        required={true}
+      />
+      <input type="hidden" name="_gotcha" />
+    </div>
+
+    <textarea
+      name="message"
+      cols="30"
+      rows="10"
+      placeholder="Your Message"
+      id="message"
+      required={true}></textarea>
+
+    <input type="submit" value="Send Message" class="btn" />
+  </form>
+</section>
+
+<style>
+  .contact {
+    padding: 15rem 0;
+  }
+  .contact h2 {
+    margin-bottom: 3rem;
+  }
+
+  .heading {
+    text-align: center;
+    font-size: 4.5rem;
+  }
+
+  .heading span {
+    color: var(--main-color);
+  }
+
+  .contact form {
+    max-width: 70rem;
+    margin: 1rem auto;
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .contact form .input-box {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  .contact form .input-box input,
+  .contact form textarea {
+    width: 100%;
+    padding: 1.5rem;
+    font-size: 1.6rem;
+    color: var(--text-color);
+    background: var(--second-bg-color);
+    border-radius: 0.8rem;
+    margin: 0.7rem 0;
+  }
+
+  .contact form .input-box input {
+    width: 49%;
+  }
+
+  .contact form textarea {
+    resize: none;
+  }
+
+  .contact form .btn {
+    margin-top: 2rem;
+    display: inline-block;
+    padding: 1rem 2.8rem;
+    background-color: var(--main-color);
+    border-radius: 4rem;
+    box-shadow: 0 0 1rem var(--main-color);
+    font-size: 1.6rem;
+    color: var(--second-bg-color);
+    letter-spacing: 0.1rem;
+    font-weight: 600;
+    transition: 0.5s ease;
+  }
+
+  .contact form .btn:hover {
+    box-shadow: none;
+    cursor: pointer;
+  }
+
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+</style>
+
+<script>
+  import axios from "axios";
+
+  // TOAST JS
+  interface CustomHTMLLIElement extends HTMLLIElement {
+    timeoutId?: number;
+  }
+
+  const notifications = document.querySelector(".notifications") as HTMLElement;
+  const buttons = document.querySelectorAll(".buttons .btn");
+  
+
+  // Object containing details for different types of toasts
+  const toastDetails: any = {
+    timer: 5000,
+    success: {
+      icon: "fa-circle-check",
+      text: "Message Submitted.",
+    },
+    error: {
+      icon: "fa-circle-xmark",
+      text: "Error Occurred! Try again.",
+    },
+    warning: {
+      icon: "fa-triangle-exclamation",
+      text: "This is a warning toast.",
+    },
+    info: {
+      icon: "fa-circle-info",
+      text: "This is an information toast.",
+    },
+  };
+
+  const removeToast = (toast: CustomHTMLLIElement) => {
+    toast.classList.add("hide");
+    if (toast.timeoutId) clearTimeout(toast.timeoutId); // Clearing the timeout for the toast
+    setTimeout(() => toast.remove(), 500); // Removing the toast after 500ms
+  };
+
+  const createToast = (id: string) => {
+    // Getting the icon and text for the toast based on the id passed
+    const { icon, text } = toastDetails[id];
+    const toast = document.createElement("li") as CustomHTMLLIElement; // Creating a new 'li' element for the toast
+    toast.className = `toast ${id}`; // Setting the classes for the toast
+    // Setting the inner HTML for the toast
+    toast.innerHTML = `<div class="column">
+                       <i class="fa-solid ${icon}"></i>
+                       <span >${text}</span>
+                    </div>
+                    <i class="fa-solid fa-xmark" onclick="removeToast(this.parentElement)"></i>`;
+    notifications.appendChild(toast); // Append the toast to the notification ul
+    // Setting a timeout to remove the toast after the specified duration
+    toast.timeoutId = setTimeout(() => removeToast(toast), toastDetails.timer);
+  };
+
+  // Adding a click event listener to each button to create a toast when clicked
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", () => createToast(btn.id));
+  });
+
+  // CONTACT FORM
+
+  const form = document?.querySelector("#contact-form") as HTMLFormElement;
+  form?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    let fullName = (document.querySelector("#fullName") as HTMLInputElement)
+      ?.value;
+    let email = (document.querySelector("#email") as HTMLInputElement)?.value;
+    let mobileNumber = (
+      document.querySelector("#mobileNumber") as HTMLInputElement
+    )?.value;
+    let emailSubject = (
+      document.querySelector("#emailSubject") as HTMLInputElement
+    )?.value;
+    let message = (document.querySelector("#message") as HTMLTextAreaElement)
+      ?.value;
+
+    try {
+      const response = await axios.post(
+        `https://formcarry.com/s/${import.meta.env.PUBLIC_FORCARRY_API_KEY}`,
+        {
+          name: fullName,
+          email,
+          mobile: mobileNumber,
+          subject: emailSubject,
+          message,
+        }
+      );
+
+      if (response.status === 200) {
+        createToast("success");
+        form?.reset();
+      }
+    } catch (error) {
+      createToast("error");
+    }
+  });
+</script>

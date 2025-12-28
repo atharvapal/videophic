@@ -1,0 +1,43 @@
+---
+import { projectsData } from "../../data/projects"
+import ProjectCard from "./ProjectCard.astro";
+
+---
+
+<section class="projects" id="projects">
+    <h2 class="heading">Latest <span>Projects</span></h2>
+
+    <div class="projects-container">
+        {projectsData?.map((project) => {
+            return <ProjectCard project={project} />
+        })}
+    </div>
+</section>
+
+<style>
+    .projects {
+        background-color: var(--second-bg-color);
+        min-height: 50vh;
+        padding: 15rem 0;
+    }   
+
+    .projects h2 {
+        margin-bottom: 4rem;
+    }
+    .heading {
+        text-align: center;
+        font-size: 4.5rem;
+    }
+
+    .heading span {
+        color: var(--main-color);
+    }
+
+    .projects-container {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        align-items: center;
+        gap: 2.5rem;
+        padding: 0 2rem;
+    }
+</style>

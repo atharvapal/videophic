@@ -1,0 +1,71 @@
+<header class="header">
+  <!-- <a href="#" class="logo"> Portfolio </a> -->
+  <a href="#home" class="text-logo-container">
+    <img
+      src="/images/text_logo.png"
+      alt="text-logo"
+      class="text-logo"
+      draggable="false"
+    />
+  </a>
+
+  <i class="bx bx-menu" id="menu-icon"></i>
+
+  <nav class="navbar">
+    <a href="#home" class="active"> Home</a>
+    <a href="#about"> About</a>
+    <a href="#services"> Services</a>
+    <a href="#projects"> Projects</a>
+    <a href="#contact"> Contact</a>
+  </nav>
+</header>
+
+<style>
+  .header {
+    background-color: var(--bg-color);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 2rem 9%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    
+    /* border-bottom: 1px solid white; */
+  }
+
+  .header .sticky {
+    border-bottom: 1rem solid rgba(0, 0, 0, 0.2);
+  }
+
+  .logo {
+    font-size: 2.5rem;
+    color: var(--text-color);
+    font-weight: 600;
+    cursor: default;
+  }
+
+  .text-logo {
+    width: 20rem;
+  }
+
+  .navbar a {
+    font-size: 1.7rem;
+    color: var(--text-color);
+    margin-left: 4rem;
+    transition: 0.3s;
+  }
+
+  .navbar a:hover,
+  .navbar a.active {
+    color: var(--main-color);
+  }
+
+  #menu-icon {
+    font-size: 3.6rem;
+    color: var(--text-color);
+    display: none;
+  }
+</style>
