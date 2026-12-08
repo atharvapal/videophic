@@ -13,6 +13,7 @@ const ogImage = new URL(image, SITE.url).href;
 const path = Astro.url.pathname;
 const nav = [
   { href: '/work/', label: 'Work' },
+  { href: '/services/', label: 'Services' },
   { href: '/process/', label: 'Process' },
   { href: '/about/', label: 'About' },
   { href: '/contact/', label: 'Contact' },
@@ -80,6 +81,7 @@ const isActive = (href: string) => path === href || (href !== '/' && path.starts
       </div>
       <div class="foot-cols">
         <div><span class="mono">Pages</span>{nav.map((n) => <a href={n.href}>{n.label}</a>)}<a href={wa(QUOTE_MSG)} target="_blank" rel="noopener">Get a quote</a></div>
+        <div><span class="mono">Services</span><a href="/services/reels-shorts-editing/">Reels &amp; Shorts editing</a><a href="/services/youtube-video-editing/">YouTube video editing</a><a href="/services/podcast-clip-editing/">Podcast clip editing</a></div>
         <div><span class="mono">Elsewhere</span><a href={SITE.socials.instagram} target="_blank" rel="noopener">Instagram</a><a href={SITE.socials.linkedin} target="_blank" rel="noopener">LinkedIn</a><a href={SITE.socials.x} target="_blank" rel="noopener">X</a><a href={`mailto:${SITE.email}`}>Email</a></div>
       </div>
     </div>

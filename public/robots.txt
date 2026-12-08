@@ -27,3 +27,4 @@ User-agent: Applebot-Extended
 Allow: /
 
 Sitemap: https://www.videophic.com/sitemap-index.xml
+Sitemap: https://www.videophic.com/video-sitemap.xml

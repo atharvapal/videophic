@@ -1,0 +1,119 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import VideoCard from '../../components/VideoCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { services, serviceWork, type Service } from '../../data/services';
+import { media } from '../../data/projects';
+import { wa, brief, SITE } from '../../data/site';
+import { crumbs } from '../../data/schema';
+
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props as { s: Service };
+const work = serviceWork(s);
+const others = services.filter((x) => x.slug !== s.slug);
+const url = `${SITE.url}/services/${s.slug}/`;
+const serviceSchema = {
+  '@type': 'Service',
+  '@id': `${url}#service`,
+  name: s.name,
+  serviceType: s.name,
+  description: s.description,
+  url,
+  provider: { '@id': `${SITE.url}/#org` },
+  areaServed: [{ '@type': 'Country', name: 'India' }, 'Worldwide'],
+  availableLanguage: ['English', 'Hindi'],
+};
+---
+<Base title={s.seoTitle} description={s.description} image={media(work[0].slug).poster} imageAlt={`${s.name} by Videophic`} schema={[serviceSchema, crumbs([['Home', '/'], ['Services', '/services/'], [s.name, `/services/${s.slug}/`]])]}>
+  <header class="page-head">
+    <div class="wrap">
+      <a class="back mono" href="/services/">← All services</a>
+      <div class="kicker"><span class="mono tc">{s.name}</span></div>
+      <h1 class="h-display">{s.h1} <span class="serif-i">{s.accent}</span>.</h1>
+      <p class="lede">{s.lede}</p>
+      <div class="ctas" style="margin-top:28px">
+        <a class="btn btn-primary" href={wa(brief(s.ask))} target="_blank" rel="noopener"><Icon name="whatsapp" />Get a quote on WhatsApp</a>
+        <a class="btn-link" href="#work">See the work ↓</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="wrap two">
+    <div class="card">
+      <h2>Who it’s for</h2>
+      <ul>{s.forWho.map((x) => <li>{x}</li>)}</ul>
+    </div>
+    <div class="card">
+      <h2>What you get</h2>
+      <ul>{s.included.map((x) => <li>{x}</li>)}</ul>
+      <p class="turn"><b>Turnaround.</b> {s.turnaround}</p>
+    </div>
+  </section>
+
+  <section class="block" id="work">
+    <div class="wrap">
+      <div class="kicker"><span class="mono tc">Work</span></div>
+      <h2 class="h-section">Edits we’ve <span class="serif-i">shipped</span>.</h2>
+      <div class="grid">
+        {work.map((p) => <VideoCard project={p} class={p.orientation === 'h' ? 'span-2' : ''} />)}
+      </div>
+      <a class="btn btn-ghost" href="/work/" style="margin-top:36px">See all work <Icon name="arrow" /></a>
+    </div>
+  </section>
+
+  <section class="block light">
+    <div class="wrap faq-grid">
+      <div>
+        <div class="kicker"><span class="mono">FAQ</span></div>
+        <h2 class="h-section">{s.name}, <span class="serif-i">answered</span>.</h2>
+        <p class="sub">The full process is on the <a href="/process/" class="u">process page</a>.</p>
+      </div>
+      <div class="faqs">
+        {s.faqs.map(([q, a]) => (<details><summary>{q}</summary><p>{a}</p></details>))}
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap more">
+    <span class="mono">Also from Videophic</span>
+    <div class="more-links">{others.map((o) => <a href={`/services/${o.slug}/`}>{o.name} <Icon name="arrow" /></a>)}</div>
+  </section>
+
+  <CtaBand title={`Want ${s.name.toLowerCase()} that`} accent="works" />
+</Base>
+
+<style>
+  .page-head { padding: clamp(56px, 8vw, 110px) 0 48px; }
+  .page-head .h-display { margin: 18px 0 22px; max-width: 980px; }
+  .back { display: inline-block; margin-bottom: 26px; }
+  .back:hover { color: var(--cream); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .two h2 { font-size: 22px; font-weight: 600; margin-bottom: 14px; }
+  .two ul { list-style: none; display: grid; gap: 10px; }
+  .two li { color: var(--body); padding-left: 22px; position: relative; }
+  .two li::before { content: ''; position: absolute; left: 0; top: 10px; width: 8px; height: 8px; border-radius: 50%; background: var(--amber); }
+  .turn { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--body); }
+  .turn b { color: var(--cream); }
+  @media (max-width: 800px) { .two { grid-template-columns: 1fr; } }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px 22px; margin-top: 44px; align-items: start; }
+  .grid :global(.span-2) { grid-column: span 2; }
+  @media (max-width: 1000px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  .faq-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 56px; }
+  .faqs { border-top: 1px solid var(--paper-line); }
+  details { border-bottom: 1px solid var(--paper-line); padding: 22px 0; }
+  summary { cursor: pointer; list-style: none; font-size: 20px; font-weight: 600; display: flex; justify-content: space-between; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; color: var(--paper-accent); font-size: 26px; line-height: 1; }
+  details[open] summary::after { content: '–'; }
+  details p { color: var(--paper-muted); margin-top: 12px; max-width: 640px; }
+  .u { text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 860px) { .faq-grid { grid-template-columns: 1fr; gap: 24px; } }
+  .more { padding: 64px 24px; display: grid; gap: 16px; }
+  .more-links { display: flex; flex-wrap: wrap; gap: 12px; }
+  .more-links a { display: inline-flex; align-items: center; gap: 10px; padding: 14px 20px; border: 1px solid var(--line); border-radius: 999px; font-weight: 600; }
+  .more-links a:hover { border-color: var(--amber); }
+  .more-links :global(svg) { width: 16px; height: 16px; }
+</style>

@@ -1,0 +1,20 @@
+# After every push to main, wait for Vercel to deploy, then tell Bing/Yandex
+# (IndexNow) that every URL in the sitemap may have changed.
+name: IndexNow
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wait for Vercel deploy
+        run: sleep 150
+      - name: Submit URLs
+        run: |
+          KEY=7203097a6163f0ef10cb1a2d2525fb6a
+          URLS=$(curl -s https://www.videophic.com/sitemap-0.xml | grep -oE '<loc>[^<]*' | sed 's/<loc>//' | jq -R . | jq -sc '. + ["https://www.videophic.com/llms.txt"]')
+          curl -s -o /dev/null -w "IndexNow: %{http_code}\n" -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' \
+            -d "{\"host\":\"www.videophic.com\",\"key\":\"$KEY\",\"keyLocation\":\"https://www.videophic.com/$KEY.txt\",\"urlList\":$URLS}"

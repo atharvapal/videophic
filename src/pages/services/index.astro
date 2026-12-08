@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { services, serviceWork } from '../../data/services';
+import { media } from '../../data/projects';
+import { crumbs } from '../../data/schema';
+---
+<Base title="Video Editing Services: Reels, YouTube & Podcast Clips" description="Videophic edits Instagram Reels, YouTube Shorts, long-form YouTube videos and podcast clips for founders and personal brands in AI, tech, finance and podcasts." schema={[crumbs([['Home', '/'], ['Services', '/services/']])]}>
+  <header class="page-head">
+    <div class="wrap">
+      <div class="kicker"><span class="mono tc">Services</span><span class="mono">{services.length} ways we help</span></div>
+      <h1 class="h-display">Video editing for brands that <span class="serif-i">sell</span>.</h1>
+      <p class="lede">Pick what you need. Every service includes a script or plan first, a watermarked preview, and a quote per project.</p>
+    </div>
+  </header>
+  <section class="wrap list">
+    {services.map((s) => {
+      const p = serviceWork(s)[0];
+      return (
+        <a class="svc" href={`/services/${s.slug}/`}>
+          <img src={media(p.slug).poster} alt="" loading="lazy" width="640" height="360" />
+          <div>
+            <h2>{s.name}</h2>
+            <p>{s.description}</p>
+            <span class="go">See {s.name.toLowerCase()} <Icon name="arrow" /></span>
+          </div>
+        </a>
+      );
+    })}
+  </section>
+  <CtaBand title="Not sure which one you" accent="need" />
+</Base>
+<style>
+  .page-head { padding: clamp(56px, 8vw, 110px) 0 48px; }
+  .page-head .h-display { margin: 18px 0 22px; max-width: 900px; }
+  .list { display: grid; gap: 18px; padding-bottom: 100px; }
+  .svc { display: grid; grid-template-columns: 320px 1fr; gap: 28px; align-items: center; padding: 18px; border: 1px solid var(--line); border-radius: var(--r-md); transition: border-color .2s, background .2s; }
+  .svc:hover { border-color: var(--amber); background: var(--surface); }
+  .svc img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 10px; }
+  .svc h2 { font-size: clamp(24px, 3vw, 34px); font-weight: 600; letter-spacing: -0.02em; }
+  .svc p { color: var(--body); margin: 8px 0 14px; max-width: 620px; }
+  .go { display: inline-flex; align-items: center; gap: 8px; color: var(--amber); font-weight: 600; }
+  .go :global(svg) { width: 16px; height: 16px; }
+  @media (max-width: 760px) { .svc { grid-template-columns: 1fr; } }
+</style>

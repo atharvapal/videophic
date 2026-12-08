@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { SITE } from '../data/site';
 import { projects, formatLabel } from '../data/projects';
+import { services } from '../data/services';
 
 /** Plain-text summary for AI answer engines (llmstxt.org). Generated from site data. */
 export const GET: APIRoute = () => {
@@ -8,6 +9,7 @@ export const GET: APIRoute = () => {
   const work = projects
     .map((p) => `- [${p.title}](${u(`/work/${p.slug}/`)}): ${formatLabel[p.format]}, ${p.niche}, ${p.language}, ${p.duration}. ${p.summary}`)
     .join('\n');
+  const svc = services.map((s) => `- [${s.name}](${u(`/services/${s.slug}/`)}): ${s.description}`).join('\n');
   const body = `# Videophic
 
 > Videophic is a video editing service led by Atharva Pal, based in India and working with clients anywhere. It edits Instagram Reels, YouTube Shorts, YouTube long-form videos and podcast clips for founders, coaches and personal brands in AI, tech, finance and podcasts. The focus is videos that bring in clients, not just views.
@@ -22,9 +24,14 @@ export const GET: APIRoute = () => {
 - How to hire: WhatsApp +${SITE.whatsapp} or the form at ${u('/contact/')}, or email ${SITE.email}.
 - Clients include Vaibhav Sisinty, Decoding AI and SKT Official.
 
+## Services
+
+${svc}
+
 ## Pages
 
 - [Home](${u('/')}): what Videophic does, featured work, process and who it is for.
+- [Services](${u('/services/')}): all editing services.
 - [Work](${u('/work/')}): full portfolio of edits, filterable by format and niche.
 - [Process](${u('/process/')}): the five steps from first call to final cut, plus FAQs.
 - [About](${u('/about/')}): Atharva Pal's background and editing principles.
