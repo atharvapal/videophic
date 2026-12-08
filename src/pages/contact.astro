@@ -2,12 +2,13 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { SITE, wa } from '../data/site';
+import { crumbs } from '../data/schema';
 
 const need = ['Reels / shorts', 'YouTube long-form', 'Podcast clips', 'Other'];
 const volume = ['1 to try', '2–4', '5–12', '12+'];
 const script = ['Yes, write it', 'No, I have one', 'Not sure'];
 ---
-<Base title="Contact" description="Tell Videophic what you need. The form opens WhatsApp with your requirements ready to send.">
+<Base title="Hire a Video Editor: Get a Quote on WhatsApp" description="Hire Videophic to edit your Reels, YouTube videos or podcast clips. Fill a 1-minute form and it opens WhatsApp with your requirements ready to send." schema={[{ '@type': 'ContactPage', url: 'https://www.videophic.com/contact/' }, crumbs([['Home', '/'], ['Contact', '/contact/']])]}>
   <section class="wrap contact">
     <div class="intro">
       <div class="kicker"><span class="mono tc">Contact</span><span class="mono rec"><i></i>Taking new projects</span></div>

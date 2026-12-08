@@ -3,12 +3,13 @@ import Base from '../../layouts/Base.astro';
 import VideoCard from '../../components/VideoCard.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { projects } from '../../data/projects';
+import { workList, crumbs } from '../../data/schema';
 import { wa, brief } from '../../data/site';
 
 const niches = [...new Set(projects.map((p) => p.niche))];
 const ordered = [...projects.filter((p) => p.orientation === 'h'), ...projects.filter((p) => p.orientation === 'v')];
 ---
-<Base title="Work" description="Long-form and short-form edits for founders and creators in AI, tech, finance and podcasts. Press play.">
+<Base title="Video Editing Portfolio: Reels, YouTube & Podcast Edits" description="Watch real edits by Videophic: YouTube long-form, Instagram Reels and podcast clips for founders and creators in AI, tech, finance and podcasts." schema={[workList, crumbs([['Home', '/'], ['Work', '/work/']])]}>
   <header class="page-head">
     <div class="wrap">
       <div class="kicker"><span class="mono tc">Work</span><span class="mono">{projects.length} edits</span></div>

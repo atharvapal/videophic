@@ -1,4 +1,5 @@
 ---
+import { video, crumbs } from '../../data/schema';
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import VideoCard from '../../components/VideoCard.astro';
@@ -26,7 +27,7 @@ for (const x of others) {
 related.sort((a, b) => (a.orientation === 'h' ? -1 : 1) - (b.orientation === 'h' ? -1 : 1));
 const ask = `Hi Atharva, I watched "${p.title}" on Videophic. I'd like something like this for my brand.`;
 ---
-<Base title={p.title} description={p.summary} image={m.poster}>
+<Base title={p.title.length > 34 ? p.title : `${p.title}: ${p.niche} ${formatLabel[p.format]} Edit`} description={p.summary} image={m.poster} imageAlt={`${p.title}, edited by Videophic`} ogType="video.other" schema={[video(p), crumbs([['Home', '/'], ['Work', '/work/'], [p.title, `/work/${p.slug}/`]])]}>
   <article>
     <header class="wrap proj-head">
       <a class="back mono" href="/work/">← All work</a>

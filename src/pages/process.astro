@@ -1,4 +1,5 @@
 ---
+import { crumbs } from '../data/schema';
 import Base from '../layouts/Base.astro';
 import CtaBand from '../components/CtaBand.astro';
 
@@ -18,7 +19,7 @@ const faqs = [
   ['Can you handle a regular schedule?', 'Yes. Most personal brands need a steady flow of shorts. We can plan a monthly batch so you post consistently.'],
 ];
 ---
-<Base title="Process" description="How Videophic works: discovery call, page setup, script, edit in 24 hours, final delivery. No surprises.">
+<Base title="How We Edit: Script to Final Cut, First Edit in 24 Hours" description="How Videophic works: a discovery call, page setup, a script, your first edit within 24 hours, then the final cut. No surprises, quote per project." schema={[crumbs([['Home', '/'], ['Process', '/process/']])]}>
   <header class="page-head">
     <div class="wrap">
       <div class="kicker"><span class="mono tc">Process</span><span class="mono">5 steps</span></div>

@@ -2,10 +2,12 @@
 import '../styles/global.css';
 import Icon from '../components/Icon.astro';
 import { SITE, wa, brief } from '../data/site';
+import { graph, organization, website } from '../data/schema';
 
-interface Props { title?: string; description?: string; image?: string; }
-const { title, description = SITE.description, image = '/media/sizzle/poster.jpg' } = Astro.props;
-const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name}: video editing that brings you clients, not just views`;
+interface Props { title?: string; description?: string; image?: string; imageAlt?: string; schema?: object[]; noindex?: boolean; ogType?: string; }
+const { title, description = SITE.description, image = '/media/sizzle/poster.jpg', imageAlt = 'Videophic video editing showreel', schema = [], noindex = false, ogType = 'website' } = Astro.props;
+const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name}: Video Editor for Founders & Personal Brands`;
+const jsonld = graph(organization, website, ...schema);
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 const ogImage = new URL(image, SITE.url).href;
 const path = Astro.url.pathname;
@@ -26,17 +28,26 @@ const isActive = (href: string) => path === href || (href !== '/' && path.starts
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
+  <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-video-preview:-1, max-snippet:-1'} />
+  <meta name="author" content="Atharva Pal" />
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM summary" />
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="icon" type="image/svg+xml" href="/icon-v2.svg" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta name="theme-color" content="#0D0F0C" />
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content={ogType} />
+  <meta property="og:locale" content="en_IN" />
   <meta property="og:site_name" content={SITE.name} />
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
   <meta property="og:image" content={ogImage} />
+  <meta property="og:image:alt" content={imageAlt} />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={fullTitle} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImage} />
+  <script type="application/ld+json" set:html={jsonld} />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />

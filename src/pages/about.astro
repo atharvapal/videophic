@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import CtaBand from '../components/CtaBand.astro';
+import { person, crumbs } from '../data/schema';
 
 const timeline = [
   ['2017', 'Starts making content', 'Posts his own videos. They don’t take off, but he learns what makes people keep watching, and what makes them scroll.'],
@@ -11,7 +12,7 @@ const timeline = [
   ['Today', 'Videophic', 'Works directly with founders and personal brands in AI, tech, finance and podcasts, from script to final cut.'],
 ];
 ---
-<Base title="About" description="Videophic is Atharva Pal: a self-taught video editor who has edited for creators and agencies since 2020, now working with founders and personal brands.">
+<Base title="About Atharva Pal, Video Editor Behind Videophic" description="Videophic is led by Atharva Pal, a self-taught video editor editing for creators and agencies since 2020, now working with founders and personal brands in AI, tech, finance and podcasts." image="/brand/atharva.jpg" imageAlt="Atharva Pal, video editor" ogType="profile" schema={[person, { '@type': 'AboutPage', url: 'https://www.videophic.com/about/', mainEntity: { '@id': 'https://www.videophic.com/about/#atharva' } }, crumbs([['Home', '/'], ['About', '/about/']])]}>
   <header class="wrap about-head">
     <div class="about-copy">
       <div class="kicker"><span class="mono tc">About</span></div>
