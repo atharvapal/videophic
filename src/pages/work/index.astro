@@ -1,0 +1,95 @@
+---
+import Base from '../../layouts/Base.astro';
+import VideoCard from '../../components/VideoCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { projects } from '../../data/projects';
+import { wa, brief } from '../../data/site';
+
+const niches = [...new Set(projects.map((p) => p.niche))];
+const ordered = [...projects.filter((p) => p.orientation === 'h'), ...projects.filter((p) => p.orientation === 'v')];
+---
+<Base title="Work" description="Long-form and short-form edits for founders and creators in AI, tech, finance and podcasts. Press play.">
+  <header class="page-head">
+    <div class="wrap">
+      <div class="kicker"><span class="mono tc">Work</span><span class="mono">{projects.length} edits</span></div>
+      <h1 class="h-display">Pick a format and <span class="serif-i">press play</span>.</h1>
+      <p class="lede">Every edit plays right here, with sound. Tap any video to watch it in full.</p>
+    </div>
+  </header>
+
+  <section class="wrap work">
+    <div class="filters" role="group" aria-label="Filter work">
+      <div class="chips" data-group="format">
+        <button class="chip" data-value="all" aria-pressed="true">All</button>
+        <button class="chip" data-value="long" aria-pressed="false">Long-form</button>
+        <button class="chip" data-value="short" aria-pressed="false">Short-form</button>
+      </div>
+      <div class="chips" data-group="niche">
+        <button class="chip" data-value="all" aria-pressed="true">Every niche</button>
+        {niches.map((n) => <button class="chip" data-value={n} aria-pressed="false">{n}</button>)}
+      </div>
+    </div>
+
+    <div class="grid" id="grid">
+      {ordered.map((p) => <VideoCard project={p} class={p.orientation === 'h' ? 'span-2' : ''} />)}
+      <a class="slot" href={wa(brief('Hi Atharva, I saw your work on Videophic. I want my video to be the next one there.'))} target="_blank" rel="noopener">
+        <span class="mono rec"><i></i>Open slot</span>
+        <b>Your video<br /><span class="serif-i">could be next.</span></b>
+        <span class="slot-cta">Chat on WhatsApp →</span>
+      </a>
+    </div>
+    <p class="empty mono" hidden>Nothing here yet for this filter. <a href="/work/" class="accent">Show everything</a></p>
+  </section>
+
+  <CtaBand title="Want one like these for your" accent="brand" />
+</Base>
+
+<style>
+  .page-head { padding: clamp(64px, 9vw, 120px) 0 40px; }
+  .page-head .h-display { margin: 18px 0 20px; max-width: 900px; }
+  .work { padding-bottom: 120px; }
+  .filters { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; padding: 22px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); position: sticky; top: 70px; z-index: 5; background: rgba(var(--ink-rgb), .92); backdrop-filter: blur(10px); }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px 22px; margin-top: 44px; align-items: start; }
+  .grid :global(.span-2) { grid-column: span 2; }
+  .grid :global(.vcard[hidden]) { display: none; }
+  .empty { margin-top: 40px; }
+  .slot { aspect-ratio: 9 / 16; border: 1px dashed var(--line-strong); border-radius: var(--r-md); padding: 22px; display: flex; flex-direction: column; justify-content: space-between; background: radial-gradient(ellipse at 50% 0%, rgba(var(--accent-rgb), .12), transparent 70%); transition: border-color .2s, background .2s; }
+  .slot:hover { border-color: var(--amber); }
+  .slot b { font-size: 30px; line-height: 1.05; font-weight: 600; letter-spacing: -0.02em; }
+  .slot b .serif-i { color: var(--amber); font-size: 34px; }
+  .slot-cta { font-weight: 600; color: var(--amber); }
+  @media (max-width: 1000px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .grid { gap: 32px 14px; } .grid :global(.vcard-body h3) { font-size: 16px; } }
+</style>
+
+<script>
+  const state: Record<string, string> = { format: 'all', niche: 'all' };
+  const params = new URLSearchParams(location.search);
+  if (params.get('niche')) state.niche = params.get('niche')!;
+  if (params.get('format')) state.format = params.get('format')!;
+  const cards = document.querySelectorAll<HTMLElement>('#grid .vcard');
+  const empty = document.querySelector<HTMLElement>('.empty')!;
+
+  function apply() {
+    let shown = 0;
+    cards.forEach((c) => {
+      const ok = (state.format === 'all' || c.dataset.format === state.format) && (state.niche === 'all' || c.dataset.niche === state.niche);
+      c.hidden = !ok; if (ok) shown++;
+    });
+    empty.hidden = shown > 0;
+    document.querySelectorAll<HTMLElement>('[data-group]').forEach((g) => {
+      g.querySelectorAll<HTMLButtonElement>('.chip').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === state[g.dataset.group!])));
+    });
+    const q = new URLSearchParams();
+    if (state.format !== 'all') q.set('format', state.format);
+    if (state.niche !== 'all') q.set('niche', state.niche);
+    history.replaceState(null, '', q.toString() ? `?${q}` : location.pathname);
+  }
+  document.querySelectorAll<HTMLElement>('[data-group]').forEach((g) => {
+    g.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>('.chip'); if (!b) return;
+      state[g.dataset.group!] = b.dataset.value!; apply();
+    });
+  });
+  apply();
+</script>

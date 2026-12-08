@@ -1,0 +1,112 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { SITE, wa } from '../data/site';
+
+const need = ['Reels / shorts', 'YouTube long-form', 'Podcast clips', 'Other'];
+const volume = ['1 to try', '2–4', '5–12', '12+'];
+const script = ['Yes, write it', 'No, I have one', 'Not sure'];
+---
+<Base title="Contact" description="Tell Videophic what you need. The form opens WhatsApp with your requirements ready to send.">
+  <section class="wrap contact">
+    <div class="intro">
+      <div class="kicker"><span class="mono tc">Contact</span><span class="mono rec"><i></i>Taking new projects</span></div>
+      <h1 class="h-display">Let’s make something that <span class="serif-i">sells</span>.</h1>
+      <p class="lede">Fill in the form and press send. WhatsApp opens with your requirements already written, so you get a plan and a quote without explaining twice.</p>
+
+      <div class="channels">
+        <a class="channel" href={wa()} target="_blank" rel="noopener">
+          <span class="ch-icon"><Icon name="whatsapp" /></span>
+          <span><b>Skip the form</b><span class="mono">Open WhatsApp directly</span></span>
+          <Icon name="arrow" />
+        </a>
+        <a class="channel" href={`mailto:${SITE.email}?subject=${encodeURIComponent('Video project enquiry')}`}>
+          <span class="ch-icon"><Icon name="mail" /></span>
+          <span><b>{SITE.email}</b><span class="mono">For briefs and files</span></span>
+          <Icon name="arrow" />
+        </a>
+      </div>
+    </div>
+
+    <form class="form card" id="wa-form" data-number={SITE.whatsapp}>
+      <h2>Your requirements</h2>
+      <p class="mono">Takes about a minute</p>
+
+      <label class="field">Your name<input type="text" name="name" autocomplete="name" required /></label>
+      <label class="field"><span>Page / channel link <span class="opt">optional</span></span><input type="text" name="page" placeholder="instagram.com/yourpage" /></label>
+
+      <fieldset><legend>What do you need?</legend>
+        <div class="opts">{need.map((o, i) => <label><input type="radio" name="need" value={o} checked={i === 0} /><span>{o}</span></label>)}</div>
+      </fieldset>
+      <fieldset><legend>How many videos a month?</legend>
+        <div class="opts">{volume.map((o, i) => <label><input type="radio" name="volume" value={o} checked={i === 0} /><span>{o}</span></label>)}</div>
+      </fieldset>
+      <fieldset><legend>Script needed?</legend>
+        <div class="opts">{script.map((o, i) => <label><input type="radio" name="script" value={o} checked={i === 0} /><span>{o}</span></label>)}</div>
+      </fieldset>
+
+      <label class="field"><span>When do you need the first one? <span class="opt">optional</span></span><input type="text" name="when" placeholder="e.g. next week" /></label>
+      <label class="field"><span>Anything else? <span class="opt">optional</span></span><textarea name="notes" rows="3" placeholder="Reference videos, topics, style you like…"></textarea></label>
+
+      <button class="btn btn-primary" type="submit"><Icon name="whatsapp" />Send on WhatsApp</button>
+      <p class="privacy">Nothing is stored on this site. WhatsApp opens with your message and you hit send.</p>
+      <noscript><p class="privacy">JavaScript is off. <a class="accent" href={wa()}>Message on WhatsApp directly</a></p></noscript>
+    </form>
+  </section>
+</Base>
+
+<script>
+  const form = document.getElementById('wa-form') as HTMLFormElement;
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = new FormData(form);
+    const v = (k: string) => String(f.get(k) || '').trim();
+    const lines = [
+      `Hi Atharva, I'm ${v('name')}. I filled the form on Videophic.`,
+      '',
+      `Page / channel: ${v('page') || 'not shared yet'}`,
+      `What I need: ${v('need')}`,
+      `Videos per month: ${v('volume')}`,
+      `Script needed: ${v('script')}`,
+      v('when') ? `First one needed: ${v('when')}` : '',
+      v('notes') ? `\nNotes: ${v('notes')}` : '',
+    ].filter((l, i) => l !== '' || i === 1);
+    const url = `https://wa.me/${form.dataset.number}?text=${encodeURIComponent(lines.join('\n'))}`;
+    // New tab on desktop (WhatsApp Web); on phones this opens the app. Fall back to same tab if a popup is blocked.
+    const win = window.open(url, '_blank');
+    if (win) win.opener = null; else location.href = url;
+  });
+</script>
+
+<style>
+  .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; padding-top: clamp(56px, 8vw, 110px); padding-bottom: 120px; }
+  .intro { position: sticky; top: 110px; }
+  .contact .h-display { margin: 18px 0 22px; }
+  .channels { display: grid; gap: 12px; margin-top: 36px; max-width: 520px; }
+  .channel { display: grid; grid-template-columns: 52px 1fr 22px; align-items: center; gap: 16px; padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--r-md); transition: border-color .2s, background .2s; }
+  .channel:hover { border-color: var(--amber); background: var(--surface); }
+  .ch-icon { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-2); }
+  .channel :global(svg) { width: 22px; height: 22px; }
+  .channel b { display: block; font-size: 18px; font-weight: 600; word-break: break-all; }
+
+  .form { display: grid; gap: 22px; }
+  .form h2 { font-size: 24px; font-weight: 600; }
+  .form > .mono { margin-top: -16px; }
+  .field { display: grid; gap: 8px; font-size: 15px; font-weight: 500; color: var(--body); }
+  .opt { font-family: var(--mono); font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-left: 6px; font-weight: 400; }
+  input[type='text'], textarea { font: inherit; color: var(--cream); background: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; resize: vertical; }
+  input[type='text']:focus, textarea:focus { outline: none; border-color: var(--amber); box-shadow: 0 0 0 3px rgba(var(--accent-rgb), .2); }
+  ::placeholder { color: var(--muted); }
+  fieldset { border: 0; display: grid; gap: 10px; }
+  legend { font-size: 15px; font-weight: 500; color: var(--body); margin-bottom: 10px; }
+  .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .opts label { cursor: pointer; }
+  .opts input { position: absolute; opacity: 0; pointer-events: none; }
+  .opts span { display: inline-block; padding: 10px 16px; border-radius: 999px; border: 1px solid var(--line); color: var(--body); font-size: 15px; transition: all .15s; }
+  .opts label:hover span { border-color: var(--muted); }
+  .opts input:checked + span { background: var(--cream); color: var(--ink); border-color: var(--cream); }
+  .opts input:focus-visible + span { outline: 2px solid var(--amber); outline-offset: 3px; }
+  .form .btn { justify-self: start; }
+  .privacy { color: var(--muted); font-size: 13px; margin-top: -8px; }
+  @media (max-width: 900px) { .contact { grid-template-columns: 1fr; } .intro { position: static; } }
+</style>

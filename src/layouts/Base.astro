@@ -1,0 +1,221 @@
+---
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import { SITE, wa, brief } from '../data/site';
+
+interface Props { title?: string; description?: string; image?: string; }
+const { title, description = SITE.description, image = '/media/sizzle/poster.jpg' } = Astro.props;
+const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name}: video editing that brings you clients, not just views`;
+const canonical = new URL(Astro.url.pathname, SITE.url).href;
+const ogImage = new URL(image, SITE.url).href;
+const path = Astro.url.pathname;
+const nav = [
+  { href: '/work/', label: 'Work' },
+  { href: '/process/', label: 'Process' },
+  { href: '/about/', label: 'About' },
+  { href: '/contact/', label: 'Contact' },
+];
+const QUOTE_MSG = brief("Hi Atharva, I'd like a quote for a video project.");
+const isActive = (href: string) => path === href || (href !== '/' && path.startsWith(href));
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="theme-color" content="#0D0F0C" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={SITE.name} />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImage} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <slot name="head" />
+</head>
+<body>
+  <a class="skip sr-only" href="#main">Skip to content</a>
+
+  <nav class="top" aria-label="Main">
+    <div class="wrap bar">
+      <a href="/" class="logo" aria-label="Videophic home"><img src="/brand/videophic-wordmark.png" alt="Videophic" width="200" height="36" /></a>
+      <div class="links" id="nav-links">
+        {nav.map((n) => <a href={n.href} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a>)}
+        <a class="btn btn-primary nav-cta" href={wa(QUOTE_MSG)} target="_blank" rel="noopener">Get a quote</a>
+      </div>
+      <button class="menu" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><Icon name="menu" /></button>
+    </div>
+  </nav>
+
+  <main id="main"><slot /></main>
+
+  <footer class="foot">
+    <div class="wrap foot-grid">
+      <div>
+        <a href="/" class="logo logo-foot" aria-label="Videophic home"><img src="/brand/videophic-wordmark.png" alt="Videophic" width="200" height="36" loading="lazy" /></a>
+        <p class="foot-line">Video editing for personal brands that sell something.</p>
+        <div class="ctas" style="margin-top:20px">
+          <a class="btn btn-primary" href={wa()} target="_blank" rel="noopener"><Icon name="whatsapp" />Chat on WhatsApp</a>
+        </div>
+      </div>
+      <div class="foot-cols">
+        <div><span class="mono">Pages</span>{nav.map((n) => <a href={n.href}>{n.label}</a>)}<a href={wa(QUOTE_MSG)} target="_blank" rel="noopener">Get a quote</a></div>
+        <div><span class="mono">Elsewhere</span><a href={SITE.socials.instagram} target="_blank" rel="noopener">Instagram</a><a href={SITE.socials.linkedin} target="_blank" rel="noopener">LinkedIn</a><a href={SITE.socials.x} target="_blank" rel="noopener">X</a><a href={`mailto:${SITE.email}`}>Email</a></div>
+      </div>
+    </div>
+    <div class="wrap foot-base"><span>© {new Date().getFullYear()} Videophic</span><span class="mono">Made in India · Editing since 2020</span></div>
+  </footer>
+
+  <a class="btn btn-primary fab" href={wa()} target="_blank" rel="noopener"><Icon name="whatsapp" />Chat on WhatsApp</a>
+
+  <!-- Global video player (lightbox) -->
+  <dialog class="player" aria-label="Video player">
+    <div class="player-shell">
+      <div class="player-top">
+        <div><span class="mono player-meta"></span><h2 class="player-title"></h2></div>
+        <button class="player-btn player-close" aria-label="Close video"><Icon name="close" /></button>
+      </div>
+      <div class="player-stage"><video controls playsinline preload="metadata"></video></div>
+      <div class="player-foot">
+        <button class="player-btn player-prev" aria-label="Previous video"><Icon name="chev-left" /></button>
+        <div class="ctas">
+          <a class="player-case btn btn-ghost" href="#">Project details</a>
+          <a class="player-wa btn btn-primary" href="#" target="_blank" rel="noopener"><Icon name="whatsapp" />Want one like this?</a>
+        </div>
+        <button class="player-btn player-next" aria-label="Next video"><Icon name="chev-right" /></button>
+      </div>
+    </div>
+  </dialog>
+
+  <style is:global>
+    .skip:focus { position: fixed; top: 8px; left: 8px; width: auto; height: auto; clip: auto; z-index: 100; background: var(--amber); color: var(--amber-ink); padding: 8px 14px; border-radius: 6px; }
+    nav.top { position: sticky; top: 0; z-index: 40; background: rgba(var(--ink-rgb), 0.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    nav.top .bar { display: flex; align-items: center; justify-content: space-between; height: 70px; }
+    .logo { display: inline-flex; align-items: center; }
+    .logo img { height: 22px; width: auto; }
+    .logo-foot img { height: 26px; }
+    @media (max-width: 860px) { .logo img { height: 19px; } }
+    .links { display: flex; align-items: center; gap: 30px; font-size: 15px; color: var(--muted); }
+    .links a:not(.btn):hover, .links a[aria-current='page'] { color: var(--cream); }
+    .links a[aria-current='page'] { text-decoration: underline; text-underline-offset: 6px; text-decoration-color: var(--amber); }
+    .nav-cta { padding: 10px 18px; font-size: 14px; }
+    .menu { display: none; width: 44px; height: 44px; place-items: center; }
+    .menu svg { width: 24px; height: 24px; }
+    @media (max-width: 860px) {
+      .menu { display: grid; }
+      .links { display: none; position: absolute; top: 70px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; background: var(--ink); border-bottom: 1px solid var(--line); padding: 8px 24px 24px; }
+      .links.open { display: flex; }
+      .links a:not(.btn) { padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 18px; color: var(--cream); }
+      .nav-cta { margin-top: 18px; padding: 15px; font-size: 16px; }
+    }
+
+    .foot { border-top: 1px solid var(--line); padding: 72px 0 28px; margin-top: 0; }
+    .foot-grid { display: flex; justify-content: space-between; gap: 48px; flex-wrap: wrap; }
+    .foot-line { color: var(--muted); margin-top: 12px; max-width: 320px; }
+    .foot-cols { display: flex; gap: 64px; }
+    .foot-cols div { display: grid; gap: 10px; align-content: start; }
+    .foot-cols a { color: var(--body); }
+    .foot-cols a:hover { color: var(--amber); }
+    .foot-base { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+
+    .fab { display: none; }
+    @media (max-width: 860px) {
+      .fab { display: flex; position: fixed; left: 16px; right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); z-index: 30; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55); }
+      .foot { padding-bottom: 100px; }
+    }
+
+    /* player */
+    .player { border: 0; padding: 0; margin: auto; background: transparent; max-width: 100vw; max-height: 100vh; width: 100%; height: 100%; color: var(--cream); }
+    .player::backdrop { background: rgba(8, 7, 6, 0.92); backdrop-filter: blur(6px); }
+    .player-shell { height: 100%; display: grid; grid-template-rows: auto 1fr auto; gap: 14px; padding: 18px 24px 22px; max-width: 1280px; margin: 0 auto; }
+    .player-top { display: flex; justify-content: space-between; align-items: start; gap: 16px; }
+    .player-title { font-size: clamp(18px, 2.2vw, 26px); font-weight: 600; letter-spacing: -0.01em; margin-top: 4px; }
+    .player-stage { min-height: 0; display: grid; place-items: center; }
+    .player-stage video { max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: 10px; background: #000; box-shadow: 0 30px 80px -20px rgba(0,0,0,.8); }
+    .player-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .player-btn { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; background: rgba(var(--ink-rgb), 0.8); flex: none; }
+    .player-btn:hover { border-color: var(--muted); }
+    .player-btn svg { width: 22px; height: 22px; }
+    @media (max-width: 640px) { .player-shell { padding: 12px 12px 16px; } .player-case { display: none; } .player-foot .btn { padding: 13px 16px; font-size: 15px; } }
+  </style>
+
+  <script>
+    import { SITE, brief } from '../data/site';
+
+    // Mobile menu
+    const menuBtn = document.querySelector<HTMLButtonElement>('.menu');
+    const links = document.getElementById('nav-links');
+    menuBtn?.addEventListener('click', () => {
+      const open = links?.classList.toggle('open') ?? false;
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+
+    // Preview loops: play only while on screen (saves battery and data); respect reduced motion.
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const previews = document.querySelectorAll<HTMLVideoElement>('video[data-preview]');
+    if (!reduce && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) {
+          const v = e.target as HTMLVideoElement;
+          if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src!; v.play().catch(() => {}); }
+          else v.pause();
+        }
+      }, { rootMargin: '200px 0px' });
+      previews.forEach((v) => io.observe(v));
+    }
+
+    // Lightbox player: any element with [data-play] opens it; arrows step through the page's videos.
+    const dialog = document.querySelector<HTMLDialogElement>('dialog.player')!;
+    const video = dialog.querySelector('video')!;
+    const titleEl = dialog.querySelector('.player-title')!;
+    const metaEl = dialog.querySelector('.player-meta')!;
+    const caseEl = dialog.querySelector<HTMLAnchorElement>('.player-case')!;
+    const waEl = dialog.querySelector<HTMLAnchorElement>('.player-wa')!;
+    const wa = (t: string) => `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(brief(`Hi Atharva, I watched "${t}" on Videophic. I'd like something like this for my brand.`))}`;
+    let list: HTMLElement[] = [];
+    let idx = 0;
+
+    function load(i: number) {
+      const el = list[i]; if (!el) return;
+      idx = i;
+      const d = el.dataset;
+      video.poster = d.poster ?? '';
+      video.src = d.src!;
+      titleEl.textContent = d.title ?? '';
+      metaEl.textContent = d.meta ?? '';
+      caseEl.href = d.href ?? '/work/';
+      caseEl.hidden = !d.href || location.pathname === d.href;
+      waEl.href = wa(d.title ?? 'your work');
+      video.play().catch(() => {});
+    }
+    function open(el: HTMLElement) {
+      list = Array.from(document.querySelectorAll<HTMLElement>('[data-play]')).filter((x, i, a) => a.findIndex((y) => y.dataset.src === x.dataset.src) === i);
+      const i = list.findIndex((x) => x.dataset.src === el.dataset.src);
+      dialog.showModal();
+      document.body.style.overflow = 'hidden';
+      load(i < 0 ? 0 : i);
+    }
+    function close() { video.pause(); video.removeAttribute('src'); video.load(); dialog.close(); }
+    dialog.addEventListener('close', () => { document.body.style.overflow = ''; video.pause(); });
+    document.addEventListener('click', (e) => {
+      const t = (e.target as HTMLElement).closest<HTMLElement>('[data-play]');
+      if (t) { e.preventDefault(); open(t); }
+    });
+    dialog.querySelector('.player-close')!.addEventListener('click', close);
+    dialog.querySelector('.player-prev')!.addEventListener('click', () => load((idx - 1 + list.length) % list.length));
+    dialog.querySelector('.player-next')!.addEventListener('click', () => load((idx + 1) % list.length));
+    dialog.addEventListener('click', (e) => { if (e.target === dialog) close(); });
+    dialog.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' && !(e.target instanceof HTMLVideoElement)) load((idx + 1) % list.length);
+      if (e.key === 'ArrowLeft' && !(e.target instanceof HTMLVideoElement)) load((idx - 1 + list.length) % list.length);
+    });
+  </script>
+</body>
+</html>

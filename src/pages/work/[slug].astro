@@ -1,0 +1,108 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import VideoCard from '../../components/VideoCard.astro';
+import { projects, media, formatLabel, type Project } from '../../data/projects';
+import { wa, brief } from '../../data/site';
+
+export function getStaticPaths() {
+  return projects.map((p, i) => ({
+    params: { slug: p.slug },
+    props: { p, next: projects[(i + 1) % projects.length] },
+  }));
+}
+interface Props { p: Project; next: Project; }
+const { p, next } = Astro.props;
+const m = media(p.slug);
+// Fill one 4-column row: a 16:9 card takes 2 columns, a 9:16 card takes 1. Same niche first.
+const others = projects.filter((x) => x.slug !== p.slug).sort((a, b) => Number(b.niche === p.niche) - Number(a.niche === p.niche));
+const related: Project[] = [];
+let cols = 0;
+for (const x of others) {
+  const w = x.orientation === 'h' ? 2 : 1;
+  if (cols + w <= 4) { related.push(x); cols += w; }
+  if (cols === 4) break;
+}
+related.sort((a, b) => (a.orientation === 'h' ? -1 : 1) - (b.orientation === 'h' ? -1 : 1));
+const ask = `Hi Atharva, I watched "${p.title}" on Videophic. I'd like something like this for my brand.`;
+---
+<Base title={p.title} description={p.summary} image={m.poster}>
+  <article>
+    <header class="wrap proj-head">
+      <a class="back mono" href="/work/">← All work</a>
+      <div class="kicker"><span class="mono tc">{formatLabel[p.format]}</span><span class="mono">{p.niche} · {p.duration}</span></div>
+      <h1 class="h-section">{p.title}</h1>
+    </header>
+
+    <div class={`wrap stage ${p.orientation === 'v' ? 'is-v' : 'is-h'}`}>
+      <div class="screen">
+        <video src={m.full} poster={m.poster} controls playsinline preload="metadata"></video>
+      </div>
+
+      <aside class="info">
+        <dl>
+          <div><dt class="mono">Client</dt><dd>{p.clientUrl ? <a class="client-link" href={p.clientUrl} target="_blank" rel="noopener">{p.client} ↗</a> : p.client}</dd></div>
+          <div><dt class="mono">Role</dt><dd>{p.role}</dd></div>
+          <div><dt class="mono">Format</dt><dd>{formatLabel[p.format]} · {p.orientation === 'v' ? '9:16' : '16:9'}</dd></div>
+          <div><dt class="mono">Length</dt><dd>{p.duration}</dd></div>
+          <div><dt class="mono">Language</dt><dd>{p.language}</dd></div>
+          <div><dt class="mono">Year</dt><dd>{p.year}</dd></div>
+        </dl>
+        <p class="summary">{p.summary}</p>
+        <h2 class="mono did-h">What we did</h2>
+        <ul class="did">{p.did.map((d) => <li>{d}</li>)}</ul>
+        <div class="ctas">
+          <a class="btn btn-primary" href={wa(brief(ask))} target="_blank" rel="noopener"><Icon name="whatsapp" />Want one like this?</a>
+          <a class="btn btn-link" href="/work/">See more work →</a>
+        </div>
+      </aside>
+    </div>
+  </article>
+
+  <section class="block more">
+    <div class="wrap">
+      <div class="more-head">
+        <h2 class="h-section">More <span class="serif-i">work</span></h2>
+        <a class="btn btn-ghost" href={`/work/${next.slug}/`}>Next: {next.title.length > 34 ? next.title.slice(0, 34) + '…' : next.title} <Icon name="arrow" /></a>
+      </div>
+      <div class="more-grid">{related.map((r) => <VideoCard project={r} class={r.orientation === 'h' ? 'span-2' : ''} />)}</div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .proj-head { padding-top: clamp(40px, 6vw, 72px); padding-bottom: 32px; }
+  .back { display: inline-block; margin-bottom: 26px; }
+  .back:hover { color: var(--amber); }
+  .proj-head .h-section { max-width: 980px; }
+  .stage { display: grid; gap: 48px; align-items: start; padding-bottom: 40px; }
+  .stage.is-h { grid-template-columns: 1fr; }
+  .stage.is-h .info { display: grid; grid-template-columns: 1fr 1.3fr; gap: 20px 56px; }
+  .stage.is-h .info dl { grid-row: span 4; }
+  .stage.is-v { grid-template-columns: minmax(280px, 400px) 1fr; }
+  .screen { border-radius: var(--r-md); overflow: hidden; background: #000; border: 1px solid var(--line); box-shadow: 0 40px 100px -40px rgba(var(--accent-rgb), .3); }
+  .is-v .screen { border-radius: 30px; padding: 8px; background: var(--deep); border-color: var(--line-strong); }
+  .is-v .screen video { border-radius: 23px; aspect-ratio: 9/16; width: 100%; object-fit: cover; background: #000; }
+  .is-h .screen video { width: 100%; aspect-ratio: 16/9; }
+  dl { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 24px; border-top: 1px solid var(--line); padding-top: 22px; align-content: start; }
+  dd { margin-top: 4px; font-weight: 500; }
+  .client-link { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line-strong); }
+  .client-link:hover { color: var(--amber); text-decoration-color: var(--amber); }
+  .summary { font-size: 19px; color: var(--body); }
+  .did-h { margin-top: 6px; }
+  .did { list-style: none; display: grid; gap: 8px; color: var(--body); }
+  .did li { padding-left: 22px; position: relative; }
+  .did li::before { content: ''; position: absolute; left: 0; top: 12px; width: 10px; height: 1px; background: var(--amber); }
+  .info { display: grid; gap: 18px; align-content: start; }
+  .info .ctas { margin-top: 10px; }
+  .more { border-top: 1px solid var(--line); }
+  .more-head { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 20px; }
+  .more-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 40px; align-items: start; }
+  .more-grid :global(.span-2) { grid-column: span 2; }
+  @media (max-width: 900px) {
+    .stage.is-v, .stage.is-h .info { grid-template-columns: 1fr; }
+    .stage.is-v .screen { max-width: 380px; margin: 0 auto; width: 100%; }
+    .more-grid { grid-template-columns: 1fr 1fr; }
+    .more-grid :global(.span-2) { grid-column: 1 / -1; }
+  }
+</style>

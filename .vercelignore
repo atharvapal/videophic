@@ -1,0 +1,7 @@
+node_modules
+.astro
+.gstack
+public/media/your-ai-blueprint/full.mp4
+dist
+.env*
+.vercel

@@ -1,0 +1,31 @@
+---
+import Icon from './Icon.astro';
+import { media, formatLabel, type Project } from '../data/projects';
+interface Props { project: Project; eager?: boolean; }
+const { project: p, eager = false } = Astro.props;
+const m = media(p.slug);
+---
+<button class="phone" data-play data-src={m.full} data-poster={m.poster} data-title={p.title} data-meta={`${formatLabel[p.format]} · ${p.niche} · ${p.duration}`} data-href={`/work/${p.slug}/`} aria-label={`Play ${p.title}`}>
+  <span class="phone-screen">
+    {eager
+      ? <video src={m.preview} poster={m.poster} autoplay muted loop playsinline aria-hidden="true"></video>
+      : <video data-preview data-src={m.preview} poster={m.poster} muted loop playsinline preload="none" aria-hidden="true"></video>}
+    <span class="phone-ui">
+      <span class="phone-tag mono">{p.niche}</span>
+      <span class="phone-sound"><Icon name="play" /> Tap for sound</span>
+    </span>
+  </span>
+</button>
+
+<style>
+  .phone { display: block; width: 100%; padding: 7px; border-radius: 30px; background: var(--deep); border: 1px solid var(--line-strong); box-shadow: 0 30px 60px -25px rgba(0, 0, 0, 0.8), inset 0 0 0 1px rgba(255, 255, 255, 0.04); cursor: pointer; transition: transform 0.3s var(--ease); }
+  .phone:hover { transform: translateY(-4px); }
+  .phone-screen { position: relative; display: block; aspect-ratio: 9 / 16; border-radius: 23px; overflow: hidden; background: #000; }
+  .phone-screen video { width: 100%; height: 100%; object-fit: cover; }
+  .phone-ui { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 12px; background: linear-gradient(180deg, rgba(0,0,0,.35), transparent 22%, transparent 70%, rgba(0,0,0,.6)); }
+  .phone-tag { align-self: flex-start; color: var(--cream); background: rgba(0, 0, 0, 0.45); padding: 3px 8px; border-radius: 999px; font-size: 10px; }
+  .phone-sound { align-self: center; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--cream); background: rgba(var(--ink-rgb), 0.7); padding: 7px 12px; border-radius: 999px; opacity: 0; transition: opacity 0.2s; }
+  .phone-sound :global(svg) { width: 12px; height: 12px; }
+  .phone:hover .phone-sound, .phone:focus-visible .phone-sound { opacity: 1; }
+  @media (hover: none) { .phone-sound { opacity: 1; } }
+</style>

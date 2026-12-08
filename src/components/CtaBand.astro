@@ -1,0 +1,33 @@
+---
+import Icon from './Icon.astro';
+import { wa } from '../data/site';
+interface Props { title?: string; accent?: string; text?: string; message?: string; }
+const {
+  title = 'Have a video that needs to',
+  accent = 'sell',
+  text = "Send the idea on WhatsApp. You'll get a plan and a quote, no long forms.",
+  message,
+} = Astro.props;
+---
+<section class="cta-band">
+  <video class="cta-bg" data-preview data-src="/media/sizzle/sizzle.mp4" poster="/media/sizzle/poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+  <div class="wrap cta-inner">
+    <span class="mono rec"><i></i>Taking new projects</span>
+    <h2 class="h-section">{title} <span class="serif-i">{accent}</span>?</h2>
+    <p class="sub">{text}</p>
+    <div class="ctas">
+      <a class="btn btn-primary" href={wa(message)} target="_blank" rel="noopener"><Icon name="whatsapp" />Chat on WhatsApp</a>
+      <a class="btn btn-link" href="/work/">Or see the work first →</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-band { position: relative; overflow: hidden; border-top: 1px solid var(--line); }
+  .cta-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.22; filter: saturate(0.8); }
+  .cta-band::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(var(--ink-rgb), 0.55), var(--ink) 75%); z-index: 1; }
+  .cta-inner { position: relative; z-index: 2; text-align: center; padding: clamp(100px, 14vw, 170px) 24px; display: grid; justify-items: center; gap: 4px; }
+  .cta-inner .h-section { margin-top: 18px; }
+  .cta-inner .sub { margin: 16px auto 30px; }
+  .cta-inner .ctas { justify-content: center; }
+</style>

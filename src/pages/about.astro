@@ -1,0 +1,78 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const timeline = [
+  ['2017', 'Starts making content', 'Posts his own videos. They don’t take off, but he learns what makes people keep watching, and what makes them scroll.'],
+  ['2019', 'Teaches himself editing', 'Hears about freelancing, learns editing from YouTube tutorials, and lands a first client on Freelancer.'],
+  ['2020', 'First videos that travel', 'His second and third edits for that client cross 50,000 views. Referrals start coming in.'],
+  ['2022–24', 'Agency years', 'Edits for multiple marketing agencies: brand content, ads and short-form at volume, on deadlines.'],
+  ['2025', 'SKT Official', 'Joins the team behind SKT Official, a motivational channel, editing long-form storytelling in Hindi.'],
+  ['Today', 'Videophic', 'Works directly with founders and personal brands in AI, tech, finance and podcasts, from script to final cut.'],
+];
+---
+<Base title="About" description="Videophic is Atharva Pal: a self-taught video editor who has edited for creators and agencies since 2020, now working with founders and personal brands.">
+  <header class="wrap about-head">
+    <div class="about-copy">
+      <div class="kicker"><span class="mono tc">About</span></div>
+      <h1 class="h-display">Meet <span class="serif-i">Atharva</span>.</h1>
+      <p class="lede">Atharva started Videophic to edit for people who sell something with their face: founders, coaches, podcasters. He learned editing from YouTube, and the lesson that stuck is simple: a video only works if the right person understands it.</p>
+      <p class="lede" style="margin-top:16px">Videophic is a mix of two words, video and photographic. Atharva leads every project, so the person you brief is the person shaping your video.</p>
+    </div>
+    <figure class="portrait">
+      <img src="/brand/atharva.jpg" alt="Atharva Pal editing on his laptop, with snow-capped mountains behind him" width="800" height="1000" />
+      <figcaption class="mono"><span class="rec"><i></i></span>Edits from anywhere</figcaption>
+    </figure>
+  </header>
+
+  <section class="block" style="padding-top:40px">
+    <div class="wrap">
+      <div class="kicker"><span class="mono tc">The story</span></div>
+      <h2 class="h-section">From a failed channel to <span class="serif-i">editing for brands</span>.</h2>
+      <ol class="timeline">
+        {timeline.map(([y, t, d]) => (
+          <li><span class="year mono">{y}</span><div><h3>{t}</h3><p>{d}</p></div></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="block light">
+    <div class="wrap beliefs">
+      <div>
+        <div class="kicker"><span class="mono">How we edit</span></div>
+        <h2 class="h-section">Three rules we <span class="serif-i">don’t break</span>.</h2>
+      </div>
+      <div class="rules">
+        <div><b>Clarity over effects.</b><p>If a motion graphic doesn’t help the viewer understand, it goes.</p></div>
+        <div><b>The first 2 seconds decide everything.</b><p>Every edit starts with the hook, not the intro.</p></div>
+        <div><b>Edit for the buyer, not the editor.</b><p>The video has to make sense to the person who’ll pay you.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title="Want to work" accent="together" />
+</Base>
+
+<style>
+  .about-head { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 56px; align-items: center; padding-top: clamp(56px, 8vw, 110px); padding-bottom: 40px; }
+  .about-copy .h-display { margin: 18px 0 24px; }
+  .portrait { position: relative; }
+  .portrait img { width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; border-radius: var(--r-md); border: 1px solid var(--line); box-shadow: 0 40px 90px -40px rgba(var(--accent-rgb), .25); }
+  .portrait figcaption { position: absolute; left: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 8px; color: var(--cream); background: rgba(var(--ink-rgb), .72); backdrop-filter: blur(6px); padding: 7px 12px; border-radius: 999px; }
+  @media (max-width: 860px) { .about-head { grid-template-columns: 1fr; } .portrait { max-width: 380px; } }
+  .timeline { list-style: none; margin-top: 48px; border-left: 1px solid var(--line); margin-left: 6px; }
+  .timeline li { display: grid; grid-template-columns: 120px 1fr; gap: 24px; padding: 0 0 36px 28px; position: relative; }
+  .timeline li::before { content: ''; position: absolute; left: -6px; top: 4px; width: 11px; height: 11px; border-radius: 50%; background: var(--ink); border: 2px solid var(--amber); }
+  .timeline li:last-child::before { background: var(--amber); }
+  .year { color: var(--amber); padding-top: 3px; }
+  .timeline h3 { font-size: 22px; font-weight: 600; margin-bottom: 4px; }
+  .timeline p { color: var(--body); max-width: 640px; }
+  @media (max-width: 640px) { .timeline li { grid-template-columns: 1fr; gap: 4px; } }
+  .beliefs { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 48px; }
+  .rules { display: grid; gap: 0; border-top: 1px solid var(--paper-line); }
+  .rules div { padding: 22px 0; border-bottom: 1px solid var(--paper-line); }
+  .rules b { font-family: var(--serif); font-weight: 400; font-size: 28px; }
+  .rules p { color: var(--paper-muted); margin-top: 4px; }
+  @media (max-width: 860px) { .beliefs { grid-template-columns: 1fr; } }
+</style>
