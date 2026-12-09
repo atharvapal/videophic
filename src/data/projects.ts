@@ -85,7 +85,7 @@ export const projects: Project[] = [
     slug: 'india-luxury-boom',
     title: "India's luxury boom, explained",
     client: 'Finance explainer',
-    format: 'short',
+    format: 'long',
     orientation: 'h',
     niche: 'Finance',
     language: 'English',
