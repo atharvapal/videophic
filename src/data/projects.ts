@@ -1,5 +1,5 @@
 export type Format = 'long' | 'short';
-export type Niche = 'AI' | 'Finance' | 'Tech & B2B' | 'Podcast';
+export type Niche = 'AI' | 'Finance' | 'Tech & B2B' | 'Podcast' | 'Storytelling';
 
 export interface Project {
   slug: string;
@@ -20,6 +20,8 @@ export interface Project {
   summary: string;
   did: string[];
   featured?: boolean;
+  /** YouTube video id: played from YouTube instead of hosted here */
+  youtube?: string;
 }
 
 export const projects: Project[] = [
@@ -45,6 +47,39 @@ export const projects: Project[] = [
       'Cinematic grade and pacing tuned for watch time',
     ],
     featured: true,
+  },
+  {
+    slug: 'skt-podcast-youtube-secret',
+    title: 'The SKT Podcast: the biggest secret to getting rich on YouTube',
+    client: 'SKT Official',
+    format: 'long',
+    orientation: 'h',
+    niche: 'Podcast',
+    language: 'Hindi',
+    duration: '1:08:21',
+    year: '2025',
+    role: 'Edit',
+    rolePending: true,
+    summary:
+      'A full 68-minute Hindi podcast episode on what it really takes to earn big from YouTube. A long, two-person conversation cut so it stays easy to follow from start to finish.',
+    did: ['Full-length episode edit, over an hour long', 'Two-camera interview cut for a natural flow', 'Hindi on-screen titles for key points'],
+    youtube: '_ZI0K8R9mMQ',
+  },
+  {
+    slug: 'maratha-history-story',
+    title: 'The battle of Palkhed, told as a story',
+    client: 'SKT Official',
+    format: 'long',
+    orientation: 'h',
+    niche: 'Storytelling',
+    language: 'Hindi',
+    duration: '5:53',
+    year: '2025',
+    role: 'Edit',
+    rolePending: true,
+    summary:
+      'A Hindi history episode on the Marathas and the 1728 battle of Palkhed. The host on camera, cut together with maps, illustrated scenes and on-screen timelines so the story moves like a film.',
+    did: ['Host A-roll cut with illustrated history scenes', 'Animated maps and a timeline for the battle', 'Bold Hindi titles for names and places'],
   },
   {
     slug: 'india-luxury-boom',
@@ -152,10 +187,21 @@ const EXTERNAL_FULL: Record<string, string | undefined> = {
   'your-ai-blueprint': import.meta.env.PUBLIC_BLUEPRINT_VIDEO_URL,
 };
 
-export const media = (slug: string) => ({
-  full: EXTERNAL_FULL[slug] || `/media/${slug}/full.mp4`,
-  preview: `/media/${slug}/preview.mp4`,
-  poster: `/media/${slug}/poster.jpg`,
-});
+/** Videos that live on YouTube: no hosted file, no hover preview. */
+const YOUTUBE: Record<string, string> = Object.fromEntries(projects.filter((p) => p.youtube).map((p) => [p.slug, p.youtube!]));
+export const youtubeEmbed = (id: string) => `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1`;
+
+export const media = (slug: string) => {
+  const yt = YOUTUBE[slug];
+  return {
+    full: yt ? youtubeEmbed(yt) : EXTERNAL_FULL[slug] || `/media/${slug}/full.mp4`,
+    preview: yt ? '' : `/media/${slug}/preview.mp4`,
+    poster: `/media/${slug}/poster.jpg`,
+    youtube: yt,
+  };
+};
+
+/** "5:53" or "1:08:21" to seconds */
+export const toSeconds = (d: string) => d.split(':').map(Number).reduce((a, n) => a * 60 + n, 0);
 
 export const formatLabel: Record<Format, string> = { long: 'Long-form', short: 'Short-form' };

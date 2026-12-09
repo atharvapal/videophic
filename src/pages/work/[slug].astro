@@ -37,7 +37,9 @@ const ask = `Hi Atharva, I watched "${p.title}" on Videophic. I'd like something
 
     <div class={`wrap stage ${p.orientation === 'v' ? 'is-v' : 'is-h'}`}>
       <div class="screen">
-        <video src={m.full} poster={m.poster} controls playsinline preload="metadata"></video>
+        {m.youtube
+          ? <iframe src={`https://www.youtube-nocookie.com/embed/${m.youtube}?rel=0&modestbranding=1`} title={p.title} loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+          : <video src={m.full} poster={m.poster} controls playsinline preload="metadata"></video>}
       </div>
 
       <aside class="info">
@@ -84,7 +86,7 @@ const ask = `Hi Atharva, I watched "${p.title}" on Videophic. I'd like something
   .screen { border-radius: var(--r-md); overflow: hidden; background: #000; border: 1px solid var(--line); box-shadow: 0 40px 100px -40px rgba(var(--accent-rgb), .3); }
   .is-v .screen { border-radius: 30px; padding: 8px; background: var(--deep); border-color: var(--line-strong); }
   .is-v .screen video { border-radius: 23px; aspect-ratio: 9/16; width: 100%; object-fit: cover; background: #000; }
-  .is-h .screen video { width: 100%; aspect-ratio: 16/9; }
+  .is-h .screen video, .is-h .screen iframe { width: 100%; aspect-ratio: 16/9; display: block; border: 0; }
   dl { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 24px; border-top: 1px solid var(--line); padding-top: 22px; align-content: start; }
   dd { margin-top: 4px; font-weight: 500; }
   .client-link { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line-strong); }

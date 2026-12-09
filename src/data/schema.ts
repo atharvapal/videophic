@@ -1,5 +1,5 @@
 import { SITE } from './site';
-import { projects, media, formatLabel, type Project } from './projects';
+import { projects, media, formatLabel, toSeconds, type Project } from './projects';
 
 /** Structured data (JSON-LD) for search engines and AI answer engines. */
 
@@ -11,8 +11,9 @@ const SITE_ID = `${SITE.url}/#website`;
 const PUBLISHED = '2026-12-08';
 
 const iso = (d: string) => {
-  const [m, s] = d.split(':').map(Number);
-  return `PT${m}M${s}S`;
+  const t = toSeconds(d);
+  const h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), s = t % 60;
+  return `PT${h ? `${h}H` : ''}${m}M${s}S`;
 };
 const lang = (l: string) => (l === 'Hindi' ? 'hi' : 'en');
 
@@ -88,8 +89,7 @@ export const video = (p: Project) => {
     thumbnailUrl: [abs(m.poster)],
     uploadDate: PUBLISHED,
     duration: iso(p.duration),
-    contentUrl: abs(m.full),
-    embedUrl: `${SITE.url}/work/${p.slug}/`,
+    ...(m.youtube ? { embedUrl: `https://www.youtube.com/embed/${m.youtube}`, url: `https://www.youtube.com/watch?v=${m.youtube}` } : { contentUrl: abs(m.full), embedUrl: `${SITE.url}/work/${p.slug}/` }),
     inLanguage: lang(p.language),
     genre: `${formatLabel[p.format]} · ${p.niche}`,
     creator: { '@id': PERSON_ID },

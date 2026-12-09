@@ -9,7 +9,9 @@ const meta = `${formatLabel[p.format]} · ${p.niche} · ${p.duration}`;
 ---
 <article class={`vcard ${p.orientation === 'v' ? 'is-v' : 'is-h'} ${cls}`} data-format={p.format} data-niche={p.niche}>
   <button class="vcard-media" data-play data-src={m.full} data-poster={m.poster} data-title={p.title} data-meta={meta} data-href={`/work/${p.slug}/`} aria-label={`Play ${p.title}`}>
-    <video data-preview data-src={m.preview} poster={m.poster} muted loop playsinline preload="none" aria-hidden="true"></video>
+    {m.preview
+      ? <video data-preview data-src={m.preview} poster={m.poster} muted loop playsinline preload="none" aria-hidden="true"></video>
+      : <img src={m.poster} alt="" loading="lazy" decoding="async" />}
     <span class="vcard-dur mono">{p.duration}</span>
     <span class="vcard-play"><Icon name="play" /></span>
   </button>
@@ -23,14 +25,14 @@ const meta = `${formatLabel[p.format]} · ${p.niche} · ${p.duration}`;
 <style>
   .vcard { display: grid; gap: 14px; align-content: start; }
   .vcard-media { position: relative; display: block; width: 100%; border-radius: var(--r-md); overflow: hidden; background: #000; border: 1px solid var(--line); cursor: pointer; isolation: isolate; }
-  .vcard-media video { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease), filter 0.3s; }
+  .vcard-media video, .vcard-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease), filter 0.3s; }
   .is-h .vcard-media { aspect-ratio: 16 / 9; }
   .is-v .vcard-media { aspect-ratio: 9 / 16; }
   .vcard-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(0, 0, 0, 0.55)); pointer-events: none; }
   .vcard-dur { position: absolute; z-index: 2; right: 10px; bottom: 10px; color: var(--cream); background: rgba(0, 0, 0, 0.55); padding: 3px 7px; border-radius: 4px; font-size: 11px; }
   .vcard-play { position: absolute; z-index: 2; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; display: grid; place-items: center; background: rgba(var(--accent-rgb), 0.95); color: var(--amber-ink); transform: scale(0.85); opacity: 0; transition: all 0.25s var(--ease); }
   .vcard-play svg { width: 26px; height: 26px; margin-left: 3px; }
-  .vcard-media:hover video, .vcard-media:focus-visible video { transform: scale(1.03); }
+  .vcard-media:hover video, .vcard-media:focus-visible video, .vcard-media:hover img, .vcard-media:focus-visible img { transform: scale(1.03); }
   .vcard-media:hover .vcard-play, .vcard-media:focus-visible .vcard-play { opacity: 1; transform: scale(1); }
   @media (hover: none) { .vcard-play { opacity: 0.95; transform: scale(0.8); } }
   .vcard-body { display: grid; gap: 6px; }

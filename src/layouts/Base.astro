@@ -96,7 +96,7 @@ const isActive = (href: string) => path === href || (href !== '/' && path.starts
         <div><span class="mono player-meta"></span><h2 class="player-title"></h2></div>
         <button class="player-btn player-close" aria-label="Close video"><Icon name="close" /></button>
       </div>
-      <div class="player-stage"><video controls playsinline preload="metadata"></video></div>
+      <div class="player-stage"><video controls playsinline preload="metadata"></video><iframe hidden title="Video player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
       <div class="player-foot">
         <button class="player-btn player-prev" aria-label="Previous video"><Icon name="chev-left" /></button>
         <div class="ctas">
@@ -146,6 +146,8 @@ const isActive = (href: string) => path === href || (href !== '/' && path.starts
     .player-top { display: flex; justify-content: space-between; align-items: start; gap: 16px; }
     .player-title { font-size: clamp(18px, 2.2vw, 26px); font-weight: 600; letter-spacing: -0.01em; margin-top: 4px; }
     .player-stage { min-height: 0; display: grid; place-items: center; }
+    .player-stage [hidden] { display: none !important; }
+    .player-stage iframe { width: min(100%, calc((100dvh - 240px) * 16 / 9)); aspect-ratio: 16 / 9; border: 0; border-radius: 10px; background: #000; }
     .player-stage video { max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: 10px; background: #000; box-shadow: 0 30px 80px -20px rgba(0,0,0,.8); }
     .player-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
     .player-btn { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; background: rgba(var(--ink-rgb), 0.8); flex: none; }
@@ -172,7 +174,7 @@ const isActive = (href: string) => path === href || (href !== '/' && path.starts
       const io = new IntersectionObserver((entries) => {
         for (const e of entries) {
           const v = e.target as HTMLVideoElement;
-          if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src!; v.play().catch(() => {}); }
+          if (e.isIntersecting) { if (!v.dataset.src) continue; if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); }
           else v.pause();
         }
       }, { rootMargin: '200px 0px' });
@@ -182,6 +184,7 @@ const isActive = (href: string) => path === href || (href !== '/' && path.starts
     // Lightbox player: any element with [data-play] opens it; arrows step through the page's videos.
     const dialog = document.querySelector<HTMLDialogElement>('dialog.player')!;
     const video = dialog.querySelector('video')!;
+    const frame = dialog.querySelector('iframe')!;
     const titleEl = dialog.querySelector('.player-title')!;
     const metaEl = dialog.querySelector('.player-meta')!;
     const caseEl = dialog.querySelector<HTMLAnchorElement>('.player-case')!;
@@ -194,14 +197,17 @@ const isActive = (href: string) => path === href || (href !== '/' && path.starts
       const el = list[i]; if (!el) return;
       idx = i;
       const d = el.dataset;
-      video.poster = d.poster ?? '';
-      video.src = d.src!;
+      const yt = d.src!.includes('youtube');
+      video.pause();
+      video.hidden = yt; frame.hidden = !yt;
+      if (yt) { video.removeAttribute('src'); frame.src = d.src!; }
+      else { frame.removeAttribute('src'); video.poster = d.poster ?? ''; video.src = d.src!; }
       titleEl.textContent = d.title ?? '';
       metaEl.textContent = d.meta ?? '';
       caseEl.href = d.href ?? '/work/';
       caseEl.hidden = !d.href || location.pathname === d.href;
       waEl.href = wa(d.title ?? 'your work');
-      video.play().catch(() => {});
+      if (!yt) video.play().catch(() => {});
     }
     function open(el: HTMLElement) {
       list = Array.from(document.querySelectorAll<HTMLElement>('[data-play]')).filter((x, i, a) => a.findIndex((y) => y.dataset.src === x.dataset.src) === i);
@@ -210,8 +216,8 @@ const isActive = (href: string) => path === href || (href !== '/' && path.starts
       document.body.style.overflow = 'hidden';
       load(i < 0 ? 0 : i);
     }
-    function close() { video.pause(); video.removeAttribute('src'); video.load(); dialog.close(); }
-    dialog.addEventListener('close', () => { document.body.style.overflow = ''; video.pause(); });
+    function close() { video.pause(); video.removeAttribute('src'); video.load(); frame.removeAttribute('src'); dialog.close(); }
+    dialog.addEventListener('close', () => { document.body.style.overflow = ''; video.pause(); frame.removeAttribute('src'); });
     document.addEventListener('click', (e) => {
       const t = (e.target as HTMLElement).closest<HTMLElement>('[data-play]');
       if (t) { e.preventDefault(); open(t); }
