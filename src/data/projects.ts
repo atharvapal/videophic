@@ -69,7 +69,6 @@ const all: Project[] = [
   },
   {
     slug: 'maratha-history-story',
-    draft: true, // only a 360p file so far; show again once the HD export arrives
     title: 'The battle of Palkhed, told as a story',
     client: 'SKT Official',
     format: 'long',
