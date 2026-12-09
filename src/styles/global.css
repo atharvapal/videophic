@@ -23,7 +23,7 @@
   --paper-line: #c9d0bc;
   --serif: 'Josefin Sans', system-ui, sans-serif;
   --sans: 'Josefin Sans', system-ui, sans-serif;
-  --mono: 'Josefin Sans', system-ui, sans-serif;
+  --mono: 'Space Grotesk', system-ui, sans-serif;
   --r-sm: 6px;
   --r-md: 14px;
   --max: 1240px;
@@ -50,7 +50,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 ::selection { background: var(--amber); color: var(--amber-ink); }
 
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
-.mono { font-family: var(--mono); font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.mono { font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 .serif-i { font-family: var(--serif); font-style: italic; font-weight: 300; letter-spacing: -0.005em; }
 .accent { color: var(--amber); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
