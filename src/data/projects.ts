@@ -20,11 +20,13 @@ export interface Project {
   summary: string;
   did: string[];
   featured?: boolean;
+  /** Hidden from the site until ready (e.g. waiting for an HD export) */
+  draft?: boolean;
   /** YouTube video id: played from YouTube instead of hosted here */
   youtube?: string;
 }
 
-export const projects: Project[] = [
+const all: Project[] = [
   {
     slug: 'your-ai-blueprint',
     title: 'Your AI Blueprint: Ship Ugly, Own the Audience',
@@ -67,6 +69,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'maratha-history-story',
+    draft: true, // only a 360p file so far; show again once the HD export arrives
     title: 'The battle of Palkhed, told as a story',
     client: 'SKT Official',
     format: 'long',
@@ -178,6 +181,8 @@ export const projects: Project[] = [
     did: ['Editorial type layouts in Hindi and English', 'Torn-paper title cards for each program', 'One clear call to action at the end'],
   },
 ];
+
+export const projects = all.filter((p) => !p.draft);
 
 /**
  * Videos too big to ship with the site live on separate video hosting.

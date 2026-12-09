@@ -7,3 +7,6 @@ dist
 
 # Hosted separately (too big for Vercel Hobby / GitHub). Upload it, then set PUBLIC_BLUEPRINT_VIDEO_URL.
 public/media/your-ai-blueprint/full.mp4
+
+# Palkhed video: hidden until the HD export arrives
+public/media/maratha-history-story/

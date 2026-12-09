@@ -5,3 +5,6 @@ public/media/your-ai-blueprint/full.mp4
 dist
 .env*
 .vercel
+
+# Palkhed video: hidden until the HD export arrives
+public/media/maratha-history-story/
