@@ -1,26 +1,27 @@
 :root {
-  --ink: #0d0f0c;
-  --surface: #161915;
-  --surface-2: #1d211b;
-  --line: #272b25;
-  --cream: #eef2e8;
-  --body: #cbd2c4;
-  --muted: #8f978a;
-  --amber: #c8f03c;
-  --amber-hi: #d6f766;
-  --amber-ink: #12160a;
+  --ink: #0b0b0b;
+  --surface: #151515;
+  --surface-2: #1d1d1d;
+  --line: #272727;
+  --cream: #f2f2f0;
+  --body: #cfcfcc;
+  --muted: #8e8e8a;
+  --amber: #f2f2f0;
+  --accent-text: #a8a8a4;
+  --amber-hi: #ffffff;
+  --amber-ink: #0b0b0b;
   --rec: #e5483a;
-  --paper: #eef1e6;
-  --paper-2: #e0e5d4;
-  --paper-ink: #12150f;
-  --paper-muted: #5f6658;
-  --paper-accent: #4e7a00;
-  --ink-rgb: 13, 15, 12;
-  --accent-rgb: 200, 240, 60;
-  --accent-ink-rgb: 18, 22, 10;
-  --deep: #070806;
-  --line-strong: #363b33;
-  --paper-line: #c9d0bc;
+  --paper: #f2f2f0;
+  --paper-2: #e4e4e1;
+  --paper-ink: #111111;
+  --paper-muted: #5e5e5b;
+  --paper-accent: #75756f;
+  --ink-rgb: 11, 11, 11;
+  --accent-rgb: 242, 242, 240;
+  --accent-ink-rgb: 11, 11, 11;
+  --deep: #050505;
+  --line-strong: #363636;
+  --paper-line: #cfcfcc;
   --serif: 'Josefin Sans', system-ui, sans-serif;
   --sans: 'Josefin Sans', system-ui, sans-serif;
   --mono: 'DM Sans', system-ui, sans-serif;
@@ -58,7 +59,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* headings */
 .h-display { font-size: clamp(46px, 7vw, 96px); line-height: 0.98; letter-spacing: -0.02em; font-weight: 600; }
 .h-section { font-size: clamp(34px, 4.6vw, 58px); line-height: 1.04; letter-spacing: -0.025em; font-weight: 600; max-width: 860px; }
-.h-section .serif-i, .h-display .serif-i { color: var(--amber); }
+.h-section .serif-i, .h-display .serif-i { color: var(--accent-text); }
 .lede { font-size: clamp(18px, 1.6vw, 20px); color: var(--body); max-width: 560px; }
 .sub { color: var(--muted); max-width: 640px; margin-top: 16px; font-size: 18px; }
 
