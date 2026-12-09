@@ -78,6 +78,12 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .btn:active { transform: scale(0.98); }
 .btn-primary { background: var(--amber); color: var(--amber-ink); }
 .btn-primary:hover { background: var(--amber-hi); }
+/* WhatsApp buttons: the one spot of colour, so the main action is impossible to miss */
+.btn-primary:has(.i-wa) { background: #25d366; color: #052e16; box-shadow: 0 0 0 0 rgba(37, 211, 102, .45), 0 8px 28px rgba(37, 211, 102, .28); animation: wa-pulse 2.6s ease-out infinite; }
+.btn-primary:has(.i-wa):hover { background: #3be07a; }
+.btn-primary:has(.i-wa) svg { width: 20px; height: 20px; }
+@keyframes wa-pulse { 0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, .45), 0 8px 28px rgba(37, 211, 102, .28); } 70%, 100% { box-shadow: 0 0 0 12px rgba(37, 211, 102, 0), 0 8px 28px rgba(37, 211, 102, .28); } }
+@media (prefers-reduced-motion: reduce) { .btn-primary:has(.i-wa) { animation: none; } }
 .btn-ghost { border: 1px solid var(--line); color: var(--cream); }
 .btn-ghost:hover { border-color: var(--muted); }
 .btn-link { color: var(--cream); font-weight: 600; padding: 15px 4px; }
